@@ -61,6 +61,7 @@ license_*
 .pypirc
 /.env.local
 /CONNECTION-INFO.md
+/infra/services.env
 
 # AI assistant artifacts and chat history (mirrored to the private vault)
 .aider/

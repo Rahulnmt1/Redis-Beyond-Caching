@@ -10,6 +10,7 @@ cd "$(dirname "$0")"
 FILES=(
   ".env.local"
   "CONNECTION-INFO.md"
+  "infra/services.env"
 )
 for entry in "${FILES[@]}"; do
   f="${entry%%=*}"
