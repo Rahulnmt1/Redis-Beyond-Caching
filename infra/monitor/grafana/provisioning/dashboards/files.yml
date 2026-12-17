@@ -1,0 +1,4 @@
+# श्री राधा
+apiVersion: 1
+providers:
+  - {name: beyond-caching, type: file, updateIntervalSeconds: 30, options: {path: /etc/grafana/dashboards}}

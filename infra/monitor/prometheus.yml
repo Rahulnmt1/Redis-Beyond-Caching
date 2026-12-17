@@ -1,0 +1,21 @@
+# श्री राधा
+# Prometheus scrape config for the local Redis Software cluster (container "Redis-Enterprise", alias redis-enterprise).
+# The cluster's Prometheus endpoint is on port 8070: path / is the v1 format (bdb_*, redis_*, node_*), path /v2 is
+# the v2 format (endpoint_*, redis_server_*, node_* and more). No secrets here: port 8070 needs no login.
+global: {scrape_interval: 10s, evaluation_interval: 10s}
+scrape_configs:
+  - job_name: redis-software
+    scheme: https
+    metrics_path: /
+    tls_config: {insecure_skip_verify: true}
+    static_configs:
+      - {targets: ['redis-enterprise:8070'], labels: {engine: redis-software}}
+  - job_name: redis-software-v2
+    scheme: https
+    metrics_path: /v2
+    tls_config: {insecure_skip_verify: true}
+    static_configs:
+      - {targets: ['redis-enterprise:8070'], labels: {engine: redis-software}}
+  - job_name: node          # node_exporter on the Docker Desktop VM that hosts the cluster
+    static_configs:
+      - {targets: ['node-exporter:9100'], labels: {host: docker-desktop-vm}}
